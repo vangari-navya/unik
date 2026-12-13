@@ -41,7 +41,7 @@ export default function FounderIntro({ id = 'founder' }) {
 
               <div className="founder-identity-block">
                 <h2 className="founder-name">Govindula Shyam Sunder, MSc, BEd</h2>
-                <p className="founder-designation">Founder & Chairman, UNIK School </p>
+                <p className="founder-designation">Correspondent and Principal, UNIK School </p>
               </div>
 
               <div className="founder-experience-pill">

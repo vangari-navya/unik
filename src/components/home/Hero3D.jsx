@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Award, Sparkles, Building2, BookOpen, Globe2, Trophy } from 'lucide-react';
+import unik from "../../assets/unik.png";
 
 export default function Hero3D() {
   const cardRef = useRef(null);
@@ -48,13 +49,11 @@ export default function Hero3D() {
       {/* 3D Tilting Card Container */}
       <motion.div
         ref={cardRef}
+        className="hero-3d-card"
         style={{
           rotateX,
           rotateY,
           transformStyle: 'preserve-3d',
-          width: '100%',
-          maxWidth: '620px',
-          aspectRatio: '1 / 1',
           position: 'relative',
           display: 'flex',
           alignItems: 'center',
@@ -89,7 +88,7 @@ export default function Hero3D() {
             position: 'relative',
             width: '100%',
             height: '100%',
-            borderRadius: '28px',
+            borderRadius: '24px',
             overflow: 'hidden',
             border: '2px solid rgba(0, 127, 255, 0.35)',
             boxShadow: '0 24px 60px rgba(0, 71, 171, 0.2), 0 0 30px rgba(247, 186, 0, 0.15)',
@@ -100,15 +99,15 @@ export default function Hero3D() {
         >
           {/* Main 3D Campus Render */}
           <img
-            src="/unik_hero_3d.jpg"
-            alt="UNIK School of Excellence 3D Campus, Graduation Cap, Academic Book and Globe"
+            src={unik}
+            alt="UNIK School of Excellence Campus"
             style={{
               width: '100%',
               height: '100%',
               objectFit: 'cover',
               objectPosition: 'center',
               display: 'block',
-              transform: 'scale(1.02)',
+              transform: isHovered ? 'scale(1.02)' : 'scale(1)',
               transition: 'transform 0.4s ease'
             }}
           />

@@ -14,8 +14,8 @@
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
-  gap: clamp(2rem, 3.5vw, 5rem);
+  grid-template-columns: 1fr 1.08fr;
+  gap: clamp(2rem, 3.5vw, 4rem);
   align-items: center;
   width: 100%;
 }
@@ -129,13 +129,19 @@
 .hero-visual-wrapper {
   position: relative;
   width: 100%;
-  max-width: 620px;
+  max-width: 780px;
   margin-left: auto;
   margin-right: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1;
+}
+
+.hero-3d-card {
+  width: 100%;
+  max-width: 780px;
+  height: clamp(380px, 46vw, 540px);
 }
 
 /* Background Ambient Orbs */
@@ -187,13 +193,19 @@
   }
   .hero-visual-wrapper {
     margin: 0 auto;
-    max-width: 480px;
+    max-width: 640px;
+    height: auto;
+  }
+  .hero-3d-card {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1635 / 962;
   }
 }
 
 @media (max-width: 640px) {
   .hero-section {
-    padding-top: calc(var(--header-height) + 1.25rem);
+    padding-top: calc(var(--header-height, 80px) + 2.75rem);
     padding-bottom: 3.5rem;
   }
   .hero-badge-wrapper {
@@ -251,29 +263,38 @@
     line-height: 1.25;
   }
   .hero-visual-wrapper {
-    max-width: 320px;
-    padding: 0 0.5rem;
+    max-width: 100%;
+    height: auto;
+    padding: 0 0.25rem;
+    margin-top: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-3d-card {
+    max-width: 100%;
+    height: auto !important;
+    aspect-ratio: 1635 / 962 !important;
   }
 
   /* Floating honor badges in mobile */
   .hero-floating-badge.hero-badge-top-left {
-    top: -10px !important;
-    left: 4px !important;
-    padding: 0.5rem 0.8rem !important;
+    top: -12px !important;
+    left: 8px !important;
+    padding: 0.45rem 0.75rem !important;
     border-radius: 12px !important;
-    gap: 0.55rem !important;
-    box-shadow: 0 10px 24px rgba(0, 71, 171, 0.16) !important;
-    max-width: 90% !important;
+    gap: 0.5rem !important;
+    box-shadow: 0 8px 20px rgba(0, 71, 171, 0.16) !important;
+    max-width: calc(100% - 16px) !important;
   }
 
   .hero-floating-badge.hero-badge-bottom-right {
-    bottom: -10px !important;
-    right: 4px !important;
-    padding: 0.5rem 0.8rem !important;
+    bottom: -12px !important;
+    right: 8px !important;
+    padding: 0.45rem 0.75rem !important;
     border-radius: 12px !important;
-    gap: 0.55rem !important;
-    box-shadow: 0 10px 24px rgba(247, 186, 0, 0.2) !important;
-    max-width: 90% !important;
+    gap: 0.5rem !important;
+    box-shadow: 0 8px 20px rgba(247, 186, 0, 0.2) !important;
+    max-width: calc(100% - 16px) !important;
   }
 
   .hero-floating-badge .badge-icon-box {
