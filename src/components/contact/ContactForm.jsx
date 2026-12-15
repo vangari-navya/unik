@@ -50,7 +50,8 @@ export default function ContactForm() {
     setSubmitError('');
 
     try {
-      const response = await fetch('http://localhost:3000/api/contacts', {
+      const apiBaseUrl = import.meta.env.VITE_API_URL || 'https://unik-backend-1.onrender.com';
+      const response = await fetch(`${apiBaseUrl}/api/contacts`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
