@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Send, CheckCircle2, Loader2, Sparkles, Shield, User, Mail, Phone, MessageSquare, ChevronDown } from 'lucide-react';
+import { useState } from 'react';
+import { Send, CheckCircle2, Loader2, User, Mail, Phone, MessageSquare, ChevronDown } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export default function ContactForm() {
@@ -14,6 +14,7 @@ export default function ContactForm() {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const validate = () => {
     const errs = {};
@@ -38,20 +39,49 @@ export default function ContactForm() {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
     if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }));
+    if (submitError) setSubmitError('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setSubmitError('');
+
+    try {
+      const response = await fetch('http://localhost:3000/api/contacts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          subject: formData.subject,
+          message: formData.message.trim(),
+        }),
+      });
+
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error('The server returned an invalid response. Please try again.');
+      }
+
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message || 'Unable to send your message. Please try again.');
+      }
+
       setIsSubmitted(true);
       try {
         confetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
       } catch { }
-    }, 1100);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Unable to send your message. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -162,6 +192,11 @@ export default function ContactForm() {
             </div>
 
             <div className="form-submit-container">
+              {submitError && (
+                <span className="form-error-msg" role="alert">
+                  {submitError}
+                </span>
+              )}
               <button
                 type="submit"
                 disabled={isSubmitting}
@@ -191,7 +226,7 @@ export default function ContactForm() {
           </div>
           <h3 className="success-title">Message Dispatched!</h3>
           <p className="success-desc">
-            Thank you, <strong>{formData.name}</strong>. Your query has been forwarded to our Admissions Office. We will reply within 24 hours.
+            Thank you, <strong>{formData.name}</strong>. Your message has been received. We will be in touch soon.
           </p>
           <button
             type="button"

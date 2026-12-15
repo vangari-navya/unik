@@ -114,7 +114,7 @@ export default function Footer({ onOpenEnquiry }) {
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: 'rgba(255, 255, 255, 0.8)' }}>
                 <Mail size={18} color="var(--color-golden)" style={{ flexShrink: 0 }} />
-                <a href="mailto:info@unikschool.edu" style={{ color: 'inherit' }}>info@unikschool.edu</a>
+                <a href="mailto:uniktheschool@gmail.com" style={{ color: 'inherit' }}>uniktheschool@gmail.com</a>
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: 'rgba(255, 255, 255, 0.8)' }}>
                 <Clock size={18} color="var(--color-golden)" style={{ flexShrink: 0 }} />

@@ -54,9 +54,8 @@ export default function ContactInfoCard() {
           <div className="contact-item-text">
             <h4>Email</h4>
             <p className="contact-link-group">
-              <a href="mailto:admissions@unikschool.edu">admissions@unikschool.edu</a>
-              <span className="contact-separator">•</span>
-              <a href="mailto:info@unikschool.edu">info@unikschool.edu</a>
+
+              <a href="mailto:uniktheschool@gmail.com">uniktheschool@gmail.com</a>
             </p>
           </div>
         </div>
